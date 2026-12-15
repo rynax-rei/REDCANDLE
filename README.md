@@ -1,38 +1,72 @@
 # MarketLab
 
-A clean, Indian-market paper-trading workspace for learning order types, portfolio accounting, price action and leveraged products using synthetic prices and virtual capital.
+**An educational paper-trading simulator for Indian-market concepts**
 
----
+MarketLab is a browser-based learning environment for exploring order types, portfolio accounting, price movements, and leveraged-product mechanics with virtual capital and synthetic prices.
 
-## Overview
+The repository is named REDCANDLE; the application is presented as **MarketLab**.
 
-MarketLab is an educational simulator inspired by the clarity of modern Indian broker dashboards. It uses a light, data-first interface and synthetic Indian equity prices. It is not connected to NSE/BSE market feeds or a broker.
+> **Important:** MarketLab is an educational simulator. It is not connected to NSE/BSE market feeds or a brokerage account, and it does not provide investment recommendations.
 
-The platform allows users to execute simulated trades, monitor portfolio performance, analyze results, and experiment with different strategies using virtual funds.
+## Product scope
 
-### Features
+The application provides a contained environment to practise basic trading workflows without placing real orders or risking real capital.
 
-| Feature             | Description                                                |
-| ------------------- | ---------------------------------------------------------- |
-| Order Simulation    | Simulated market and limit orders                         |
-| Product Types       | Delivery, intraday (5× illustration), and MTF (2× illustration) |
-| Market Movers       | Top gainers and losers ranked from simulated session-open prices |
-| Price Visuals       | Lightweight interactive price-path chart                   |
-| Learning Guide      | Searchable glossary and interactive leverage visual         |
-| Portfolio Tracking  | Real-time portfolio value and holdings                     |
-| P&L Analysis        | Profit and loss breakdown per trade and overall            |
-| Transaction History | Complete log of executed orders                            |
-| Strategy Testing    | Safe environment for experimenting with trading strategies |
+### Current features
 
----
+| Capability | Behaviour |
+|---|---|
+| Order simulation | Simulated market and limit orders |
+| Product illustrations | Delivery, intraday (5× illustration), and MTF (2× illustration) |
+| Market overview | Synthetic session prices and gainers/losers |
+| Price visualisation | Interactive price-path chart |
+| Learning guide | Searchable glossary and leverage explainer |
+| Portfolio | Virtual holdings and portfolio value |
+| Performance | Per-trade and overall profit/loss views |
+| Activity | Transaction history |
 
-## Project Structure
+## Architecture
 
-```text
-MarketLab---stock-simulator/
-├── .github/
-│   └── workflows/
-│       └── jekyll-gh-pages.yml
+The application is a static browser frontend. GitHub Pages publishes the frontend/ directory as the site root.
+
+~~~mermaid
+flowchart TD
+    A[Browser] --> B[frontend/index.html]
+    B --> C[frontend/script.js]
+    C --> D[Simulation state and calculations]
+    C --> E[frontend/market-hours.mjs]
+    B --> F[frontend/style.css]
+    D --> G[Portfolio and transaction views]
+~~~
+
+There is no broker integration or live exchange data connection.
+
+## Live demo
+
+[Open MarketLab](https://monika14r-m.github.io/MarketLab---stock-simulator/)
+
+The deployed site is an educational demonstration. It uses synthetic market data and simplified trading assumptions.
+
+## Run locally
+
+Requirements:
+- A modern web browser.
+- Node.js 22 or newer for the market-hours test suite.
+- Python for frontend asset tests.
+
+~~~bash
+git clone https://github.com/monika14r-m/REDCANDLE.git
+cd REDCANDLE
+npx serve frontend
+~~~
+
+Open the local URL printed by the server.
+
+## Project structure
+
+~~~text
+REDCANDLE/
+├── .github/workflows/   # Automated test and Pages workflows
 ├── frontend/
 │   ├── index.html
 │   ├── script.js
@@ -42,105 +76,51 @@ MarketLab---stock-simulator/
 │   ├── test_frontend_assets.py
 │   └── market-hours.test.mjs
 └── README.md
-```
+~~~
 
----
+## Validation
 
-## Getting Started
+Run the same test commands used by the repository CI workflow:
 
-### Clone the Repository
-
-```bash
-git clone https://github.com/monika14r-m/MarketLab---stock-simulator.git
-
-cd MarketLab---stock-simulator
-```
-
-### Run Locally
-
-Open `frontend/index.html` directly in your browser or serve the `frontend` directory locally:
-
-```bash
-npx serve frontend
-```
-
----
-
-The GitHub Pages workflow publishes `frontend/` as the site root. Local CSS and JavaScript references are relative to `frontend/`, so the same entry point works both locally and on the deployed project site.
-
-## Tests
-
-Run the market-hours tests with Node.js 22 or newer and the frontend asset tests with Python:
-
-```bash
+~~~bash
 node --test tests/market-hours.test.mjs
 python -m unittest discover -s tests -v
-```
+~~~
 
-## Live Demo
+The tests cover market-hours behaviour and frontend asset checks. Passing tests does not validate the simulator against a real exchange or broker.
 
-https://monika14r-m.github.io/MarketLab---stock-simulator/
+## Simulation assumptions
 
----
+- The session clock models regular Indian cash-market weekdays from 09:15 to 15:30 in Asia/Kolkata.
+- Exchange holidays and special trading sessions are not modelled.
+- Watchlist prices are synthetic; they are not live or delayed NSE/BSE quotes.
+- Intraday exposure is illustrated at 5× and open intraday positions are auto-squared at the simulated session close.
+- MTF exposure is illustrated at 2×. Financing interest, broker-specific eligibility, haircuts, maintenance margins, and pledge rules are not modelled.
+- Delivery uses 1× exposure.
+- Market orders include 0.1% simulated slippage and a flat ₹10 simulated commission.
+- Limit orders do not model an order book or partial fills.
+- Taxes, liquidity, spreads, brokerage schedules, market impact, and exchange-specific operational rules are outside the current simulation.
+
+These assumptions simplify real market mechanics and should not be used to estimate actual trading costs or outcomes.
 
 ## Roadmap
 
-### Phase 1 — Core Simulation
-
-* [x] Basic portfolio management
-* [x] Order execution simulation
-* [x] Transaction tracking
-
-### Phase 2 — Analytics
-
-* [ ] Portfolio analytics dashboard
-* [ ] Historical performance metrics
-* [ ] Strategy comparison tools
-
-### Phase 3 — Advanced Features
-
-* [ ] Market event simulation
-* [ ] Risk management features
-* [ ] Advanced reporting
-
----
-
-## Simulation assumptions and limitations
-
-- The session clock uses **09:15–15:30 Asia/Kolkata on weekdays**, matching regular Indian cash-market hours. Exchange holidays and special sessions are not modelled.
-- The watchlist uses a small set of Indian equities with synthetic prices. Top gainers and losers are ranked against each instrument's simulated session-open price; none of these quotes are live or delayed exchange data.
-- Intraday uses a simplified 5× exposure illustration and auto-squares open intraday positions when the simulated session closes.
-- MTF uses a simplified 2× exposure illustration. The simulator tracks the funded portion as a liability, but does not accrue financing interest or reproduce broker-specific eligibility, haircuts, maintenance margins or pledge rules.
-- Delivery uses 1× exposure. Market orders include 0.1% simulated slippage; every trade charges a flat ₹10 simulated commission. Limit orders do not model an order book or partial fills.
-- The built-in learning guide is a reviewed, offline glossary, not an AI assistant or investment recommendation.
-- Real-world taxes, liquidity, spreads, partial fills, brokerage schedules, market impact, exchange holidays and regulatory requirements are not modelled.
-
-Simulation results should not be interpreted as real investment outcomes or advice.
+- [x] Basic virtual portfolio management
+- [x] Simulated order execution
+- [x] Transaction tracking
+- [ ] Portfolio analytics and historical performance metrics
+- [ ] Strategy comparison tools
+- [ ] Configurable market-event scenarios
+- [ ] Expanded risk-management exercises
 
 ## Contributing
 
-Contributions, suggestions, and bug reports are welcome.
-
-Please open an issue before submitting a pull request to discuss significant changes.
-
-```bash
-git checkout -b feature/your-feature-name
-```
-
-Make your changes, commit them, and open a pull request.
-
----
+Bug reports and focused pull requests are welcome. For significant changes, open an issue first and describe the intended behaviour and test coverage.
 
 ## Disclaimer
 
-This project is intended solely for educational and research purposes.
-
-MarketLab does not provide financial advice and should not be used as the basis for real-world investment decisions.
-
----
+MarketLab is for educational purposes only. It does not execute real trades, connect to a broker, provide financial advice, or guarantee that simulated outcomes resemble real-market results.
 
 ## License
 
-Licensed under the MIT License.
-
-See the `LICENSE` file for additional information.
+MIT. See LICENSE for details.
