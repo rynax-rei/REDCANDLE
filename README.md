@@ -21,6 +21,7 @@ The application provides a contained environment to practise basic trading workf
 | Market overview | Synthetic session prices and gainers/losers |
 | Price visualisation | Interactive price-path chart |
 | Learning guide | Searchable glossary and leverage explainer |
+| Market Academy | Multi-timeframe concepts, intraday/MTF education, market-driver explainers and a learning-style self-check |
 | Portfolio | Virtual holdings and portfolio value |
 | Performance | Per-trade and overall profit/loss views |
 | Activity | Transaction history |
@@ -39,7 +40,7 @@ flowchart TD
     D --> G[Portfolio and transaction views]
 ~~~
 
-There is no broker integration or live exchange data connection.
+There is no broker integration or live exchange data connection. The Market Academy currently contains static educational material and official-source links; it does not display live quotes or a live news feed.
 
 ## Live demo
 
@@ -109,7 +110,7 @@ These assumptions simplify real market mechanics and should not be used to estim
 - [x] Simulated order execution
 - [x] Transaction tracking
 - [ ] Portfolio analytics and historical performance metrics
-- [ ] Strategy comparison tools
+- [ ] Verified market-data integration for Indian indices, gold and silver (provider, licensing, timestamps and caching)\n- [ ] Curated India/global news feed with source attribution and market-impact context\n- [ ] Strategy comparison tools
 - [ ] Configurable market-event scenarios
 - [ ] Expanded risk-management exercises
 
