@@ -21,7 +21,7 @@ The application provides a contained environment to practise basic trading workf
 | Market overview | Synthetic session prices and gainers/losers |
 | Price visualisation | Interactive price-path chart |
 | Learning guide | Searchable glossary and leverage explainer |
-| Market Academy | Multi-timeframe concepts, intraday/MTF education, market-driver explainers and a learning-style self-check |
+| Market Academy | Multi-timeframe concepts, intraday/MTF education, six strategy playbooks, candlestick basics, market-driver explainers and a learning-style self-check |
 | Portfolio | Virtual holdings and portfolio value |
 | Performance | Per-trade and overall profit/loss views |
 | Activity | Transaction history |
